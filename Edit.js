@@ -1,9 +1,16 @@
 import React,{useState} from 'react';
 import { Alert, View, Button, Text, TextInput } from 'react-native';
-import { datasource } from './Data.js';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const Edit = ({navigation, route}) => {
   const[letter,setLetter] = useState(route.params.key);
+  let mydata = JSON.parse(route.params.datastring);
+
+    const getData = async(value) => {
+        await AsyncStorage.setItem("alphadata", value);
+        navigation.navigate("Home");
+    };
+
   return (
     <View style={{marginTop: 40}}>
       <Text>Letter:</Text>
@@ -13,11 +20,12 @@ const Edit = ({navigation, route}) => {
         <Button title='Save'
           onPress={()=>{
             let indexnum = 1
-            if(route.params.type=="Vowels") {
+            if(route.params.type==="Vowels") {
               indexnum = 0;
             }
-            datasource[indexnum].data[route.params.index].key=letter;
-            navigation.navigate("Home")
+            mydata[indexnum].data[route.params.index].key=letter;
+            let stringdata = JSON.stringify(mydata);
+            getData(stringdata);
           }
         }
         />
@@ -26,13 +34,14 @@ const Edit = ({navigation, route}) => {
         <Button title='Delete'
           onPress={()=>{
             let indexnum = 1
-            if(route.params.type=="Vowels") {
+            if(route.params.type==="Vowels") {
               indexnum = 0;
             }
             Alert.alert("Are you sure?",'', 
               [{text:'Yes', onPress:()=>{
-                datasource[indexnum].data.splice(route.params.index,1);
-                navigation.navigate("Home")
+                mydata[indexnum].data.splice(route.params.index,1);
+                let stringdata = JSON.stringify(mydata);
+                getData(stringdata);
               }},
               {text:'No'}])
           }
