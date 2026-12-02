@@ -39,9 +39,9 @@ const Edit = ({navigation, route}) => {
             }
             Alert.alert("Are you sure?",'', 
               [{text:'Yes', onPress:()=>{
-                mydata[indexnum].data.splice(route.params.index,1);
-                let stringdata = JSON.stringify(mydata);
-                getData(stringdata);
+                    mydata[indexnum].data.splice(route.params.index,1);
+                    let stringdata = JSON.stringify(mydata);
+                    getData(stringdata);
               }},
               {text:'No'}])
           }
